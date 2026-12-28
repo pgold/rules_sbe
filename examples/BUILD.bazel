@@ -1,0 +1,19 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+load("@rules_sbe//sbe:codegen.bzl", "sbe_codegen_cpp", "sbe_codegen_golang", "sbe_codegen_rust")
+
+sbe_codegen_cpp(
+    name = "demo_cpp",
+    sbe_properties = {"target.namespace": "rules_sbe_demo"},
+    schemas = ["demo.xml"],
+)
+
+cc_library(
+    name = "demo_cpp_lib",
+    hdrs = [":demo_cpp"],
+)
+
+cc_test(
+    name = "cpp_test",
+    srcs = ["sample_test.cc"],
+    deps = [":demo_cpp_lib"],
+)

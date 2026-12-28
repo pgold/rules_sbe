@@ -1,0 +1,2 @@
+# sbe_tool requires java 17+.
+build --tool_java_runtime_version=17

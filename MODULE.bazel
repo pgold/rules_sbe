@@ -1,0 +1,19 @@
+module(
+    name = "rules_sbe",
+    version = "0.1.0",
+    bazel_compatibility = [">=7.2.1"],
+)
+
+bazel_dep(name = "rules_java", version = "9.6.1")
+bazel_dep(name = "rules_jvm_external", version = "7.3")
+
+# Dev dependencies for examples and tests.
+bazel_dep(name = "rules_cc", version = "0.2.31", dev_dependency = True)
+
+maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
+maven.install(
+    name = "rules_sbe_maven",
+    artifacts = ["uk.co.real-logic:sbe-tool:1.42.1"],
+    repositories = ["https://repo1.maven.org/maven2"],
+)
+use_repo(maven, "rules_sbe_maven")
